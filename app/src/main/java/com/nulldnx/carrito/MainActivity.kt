@@ -115,7 +115,10 @@ class MainActivity : AppCompatActivity() {
         isUpdatingCasheaPercent = false
         highlightMatchingCasheaChip()
 
-        binding.rvItems.layoutManager = LinearLayoutManager(this)
+        binding.rvItems.layoutManager = object : LinearLayoutManager(this) {
+            override fun canScrollVertically(): Boolean = false
+        }
+        binding.rvItems.isNestedScrollingEnabled = false
         adapter = CartAdapter(
             items = emptyList(),
             rate = currentRateInfo.activeRate,
