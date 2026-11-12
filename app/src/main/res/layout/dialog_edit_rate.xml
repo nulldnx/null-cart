@@ -4,53 +4,53 @@
     android:layout_height="wrap_content"
     android:background="?attr/appBackgroundColor"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:padding="22dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/dialog_rate_title"
         android:textColor="?attr/appTextPrimaryColor"
-        android:textSize="18sp"
+        android:textSize="20sp"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvCurrentBcv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="12dp"
         android:text="Tasa oficial BCV: --- Bs."
         android:textColor="?attr/appTextSecondaryColor"
-        android:textSize="13sp" />
+        android:textSize="15sp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="18dp"
         android:text="Tasa personalizada a aplicar:"
         android:textColor="?attr/appTextPrimaryColor"
-        android:textSize="13sp"
+        android:textSize="15sp"
         android:textStyle="bold" />
 
     <EditText
         android:id="@+id/etCustomRate"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="8dp"
         android:background="@drawable/bg_input"
         android:hint="Ej. 910.00"
         android:importantForAutofill="no"
         android:inputType="numberDecimal"
-        android:padding="12dp"
+        android:padding="14dp"
         android:textColor="?attr/appTextPrimaryColor"
         android:textColorHint="?attr/appTextSecondaryColor"
-        android:textSize="18sp"
+        android:textSize="20sp"
         android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="22dp"
         android:gravity="end"
         android:orientation="horizontal">
 
@@ -61,30 +61,30 @@
             android:background="@drawable/bg_chip"
             android:clickable="true"
             android:focusable="true"
-            android:paddingStart="14dp"
-            android:paddingTop="10dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="10dp"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp"
             android:text="@string/btn_reset_bcv"
             android:textColor="?attr/appTextSecondaryColor"
-            android:textSize="12sp"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btnApplyRate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="12dp"
             android:background="@drawable/bg_chip_selected"
             android:clickable="true"
             android:focusable="true"
-            android:paddingStart="18dp"
-            android:paddingTop="10dp"
-            android:paddingEnd="18dp"
-            android:paddingBottom="10dp"
+            android:paddingStart="20dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="12dp"
             android:text="@string/btn_save"
             android:textColor="?attr/appBackgroundColor"
-            android:textSize="13sp"
+            android:textSize="15sp"
             android:textStyle="bold" />
     </LinearLayout>
 

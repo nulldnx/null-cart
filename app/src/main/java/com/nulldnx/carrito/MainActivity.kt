@@ -221,9 +221,8 @@ class MainActivity : AppCompatActivity() {
         binding.btnLevel2.setOnClickListener { selectCasheaPercent(50) }
         binding.btnLevel3.setOnClickListener { selectCasheaPercent(40) }
         binding.btnLevel4.setOnClickListener { selectCasheaPercent(40) }
-        binding.btnLevel4Promo.setOnClickListener { selectCasheaPercent(25) }
-        binding.btnLevel5.setOnClickListener { selectCasheaPercent(20) }
-        binding.btnLevel6.setOnClickListener { selectCasheaPercent(0) }
+        binding.btnLevel5.setOnClickListener { selectCasheaPercent(40) }
+        binding.btnLevel6.setOnClickListener { selectCasheaPercent(40) }
 
         binding.etCasheaPercent.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -293,9 +292,8 @@ class MainActivity : AppCompatActivity() {
         updateBtn(binding.btnLevel2, 50)
         updateBtn(binding.btnLevel3, 40)
         updateBtn(binding.btnLevel4, 40)
-        updateBtn(binding.btnLevel4Promo, 25)
-        updateBtn(binding.btnLevel5, 20)
-        updateBtn(binding.btnLevel6, 0)
+        updateBtn(binding.btnLevel5, 40)
+        updateBtn(binding.btnLevel6, 40)
     }
 
     private fun loadData() {
