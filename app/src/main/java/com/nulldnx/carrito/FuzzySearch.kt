@@ -53,10 +53,11 @@ object FuzzySearch {
         // 1. Exact prefix match (e.g. "pan" matches "pan", "panaderia", "panquecas")
         if (targetWord.startsWith(queryToken)) return true
 
-        // 2. Typo tolerance: compare queryToken against targetWord prefix of similar length
-        // Only trigger typo tolerance if queryToken has at least 3 letters
-        if (queryToken.length >= 3) {
-            // Check prefix of targetWord with length = queryToken.length
+        // 2. Typo tolerance (Fuzzy):
+        // Requirements:
+        // - Query must be at least 4 characters long (short words <= 3 chars like "pan", "te", "sal" must match strictly as prefix).
+        // - The first character MUST match identically (typos occur in the middle/end, preventing "pan" from matching "man").
+        if (queryToken.length >= 4 && targetWord.first() == queryToken.first()) {
             val checkLen = min(targetWord.length, queryToken.length)
             val targetPrefix = targetWord.substring(0, checkLen)
             if (levenshtein(targetPrefix, queryToken) <= 1) {
@@ -64,7 +65,7 @@ object FuzzySearch {
             }
 
             // Also check length +- 1 if targetWord is longer
-            if (targetWord.length >= queryToken.length + 1 && queryToken.length >= 4) {
+            if (targetWord.length >= queryToken.length + 1) {
                 val targetPrefixPlus1 = targetWord.substring(0, queryToken.length + 1)
                 if (levenshtein(targetPrefixPlus1, queryToken) <= 1) {
                     return true

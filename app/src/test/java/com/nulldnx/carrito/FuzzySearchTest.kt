@@ -13,7 +13,11 @@ class FuzzySearchTest {
         assertTrue(FuzzySearch.matches("Pan de leche", "pan"))
         assertTrue(FuzzySearch.matches("Pan campesino", "pan"))
 
-        // "pan" should NOT match words that merely contain "pan" in the middle, like "Empanadas"
+        // "pan" should NOT match words that merely contain "pan" in the middle, or differ by 1 letter like "man" in mantequilla
+        assertFalse(FuzzySearch.matches("1kg de mantequilla", "pan"))
+        assertFalse(FuzzySearch.matches("Mantequilla", "pan"))
+        assertFalse(FuzzySearch.matches("Manzana", "pan"))
+        assertFalse(FuzzySearch.matches("Canela", "pan"))
         assertFalse(FuzzySearch.matches("Empanadas de queso", "pan"))
         assertFalse(FuzzySearch.matches("Campana", "pan"))
         assertFalse(FuzzySearch.matches("Japonesa", "pan"))
