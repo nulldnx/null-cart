@@ -37,6 +37,7 @@ class MainActivity : AppCompatActivity() {
 
     private var currentRateInfo = RateInfo(904.45, null, "---", false)
     private var isPendingTabSelected = true
+    private var currentSearchQuery = ""
 
     private var isUpdatingBudget = false
     private var budgetUsd: Double = 0.0
@@ -163,6 +164,24 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnAddProduct.setOnClickListener {
             showAddOrEditDialog(null)
+        }
+
+        // Search & Filter Listener
+        binding.etSearch.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                currentSearchQuery = s?.toString()?.trim() ?: ""
+                binding.btnClearSearch.visibility = if (currentSearchQuery.isNotEmpty()) View.VISIBLE else View.GONE
+                refreshList()
+            }
+        })
+
+        binding.btnClearSearch.setOnClickListener {
+            binding.etSearch.setText("")
+            currentSearchQuery = ""
+            binding.btnClearSearch.visibility = View.GONE
+            refreshList()
         }
 
         // Budget Text Watchers
@@ -372,12 +391,21 @@ class MainActivity : AppCompatActivity() {
 
     private fun refreshList() {
         val rate = currentRateInfo.activeRate
-        val filtered = allItems.filter { it.isInCart == !isPendingTabSelected }
+        val baseFiltered = allItems.filter { it.isInCart == !isPendingTabSelected }
+        val filtered = if (currentSearchQuery.isEmpty()) {
+            baseFiltered
+        } else {
+            baseFiltered.filter { item ->
+                FuzzySearch.matches(item.name, currentSearchQuery)
+            }
+        }
         adapter.updateData(filtered, rate)
 
         if (filtered.isEmpty()) {
             binding.tvEmptyState.visibility = View.VISIBLE
-            binding.tvEmptyState.text = if (isPendingTabSelected) {
+            binding.tvEmptyState.text = if (currentSearchQuery.isNotEmpty()) {
+                "No se encontraron productos que coincidan con \"$currentSearchQuery\"."
+            } else if (isPendingTabSelected) {
                 "No hay productos pendientes.\nToca '+ Agregar Producto'."
             } else {
                 "El carrito está vacío.\nVe a 'Pendientes' y marca lo que vayas agarrando."
