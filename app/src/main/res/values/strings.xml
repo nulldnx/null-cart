@@ -6,7 +6,7 @@
     <string name="label_exceeded">Excedido por</string>
     <string name="label_rate_bcv">Tasa BCV</string>
     <string name="label_rate_manual">Tasa Manual</string>
-    <string name="label_cashea_title">⚡ Cashea (Nivel 4)</string>
+    <string name="label_cashea_title">⚡ Modo Cashea</string>
     <string name="label_cashea_initial">Inicial a pagar hoy (%1$d%%):</string>
     <string name="label_cashea_installments">3 cuotas c/14 días de:</string>
     <string name="btn_add_product">+ Agregar Producto</string>

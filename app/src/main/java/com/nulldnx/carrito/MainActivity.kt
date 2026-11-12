@@ -43,6 +43,7 @@ class MainActivity : AppCompatActivity() {
 
     private var isCasheaExpanded = false
     private var casheaPercent = 40
+    private var isUpdatingCasheaPercent = false
 
     private val df = DecimalFormat("#,##0.00", DecimalFormatSymbols(Locale.US))
     private val dfInput = DecimalFormat("0.##", DecimalFormatSymbols(Locale.US)).apply {
@@ -107,8 +108,12 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.theme_dark_action)
         }
 
+        binding.btnCasheaToggle.text = getString(R.string.label_cashea_title)
         binding.layoutCashea.visibility = if (isCasheaExpanded) View.VISIBLE else View.GONE
-        updateCasheaPercentButtons()
+        isUpdatingCasheaPercent = true
+        binding.etCasheaPercent.setText(casheaPercent.toString())
+        isUpdatingCasheaPercent = false
+        highlightMatchingCasheaChip()
 
         binding.rvItems.layoutManager = LinearLayoutManager(this)
         adapter = CartAdapter(
@@ -212,10 +217,27 @@ class MainActivity : AppCompatActivity() {
             updateFinancialSummary()
         }
 
-        binding.btnCashea40.setOnClickListener { selectCasheaPercent(40) }
-        binding.btnCashea25.setOnClickListener { selectCasheaPercent(25) }
-        binding.btnCashea50.setOnClickListener { selectCasheaPercent(50) }
-        binding.btnCashea60.setOnClickListener { selectCasheaPercent(60) }
+        binding.btnLevel1.setOnClickListener { selectCasheaPercent(60) }
+        binding.btnLevel2.setOnClickListener { selectCasheaPercent(50) }
+        binding.btnLevel3.setOnClickListener { selectCasheaPercent(40) }
+        binding.btnLevel4.setOnClickListener { selectCasheaPercent(40) }
+        binding.btnLevel4Promo.setOnClickListener { selectCasheaPercent(25) }
+        binding.btnLevel5.setOnClickListener { selectCasheaPercent(20) }
+        binding.btnLevel6.setOnClickListener { selectCasheaPercent(0) }
+
+        binding.etCasheaPercent.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                if (isUpdatingCasheaPercent) return
+                val input = s?.toString()?.trim() ?: ""
+                val p = input.toIntOrNull() ?: 40
+                casheaPercent = p.coerceIn(0, 100)
+                prefs.edit().putInt(KEY_CASHEA_PERCENT, casheaPercent).apply()
+                highlightMatchingCasheaChip()
+                updateFinancialSummary()
+            }
+        })
 
         // Clear actions
         binding.btnClearCart.setOnClickListener {
@@ -248,11 +270,14 @@ class MainActivity : AppCompatActivity() {
     private fun selectCasheaPercent(percent: Int) {
         casheaPercent = percent
         prefs.edit().putInt(KEY_CASHEA_PERCENT, casheaPercent).apply()
-        updateCasheaPercentButtons()
+        isUpdatingCasheaPercent = true
+        binding.etCasheaPercent.setText(casheaPercent.toString())
+        isUpdatingCasheaPercent = false
+        highlightMatchingCasheaChip()
         updateFinancialSummary()
     }
 
-    private fun updateCasheaPercentButtons() {
+    private fun highlightMatchingCasheaChip() {
         val selectedBg = ContextCompat.getDrawable(this, R.drawable.bg_chip_selected)
         val unselectedBg = ContextCompat.getDrawable(this, R.drawable.bg_chip)
         val selectedText = getColorFromAttr(R.attr.appBackgroundColor)
@@ -264,11 +289,13 @@ class MainActivity : AppCompatActivity() {
             btn.setTextColor(if (isSelected) selectedText else unselectedText)
         }
 
-        updateBtn(binding.btnCashea40, 40)
-        updateBtn(binding.btnCashea25, 25)
-        updateBtn(binding.btnCashea50, 50)
-        updateBtn(binding.btnCashea60, 60)
-        binding.btnCasheaToggle.text = "⚡ Modo Cashea (Nivel 4: $casheaPercent%)"
+        updateBtn(binding.btnLevel1, 60)
+        updateBtn(binding.btnLevel2, 50)
+        updateBtn(binding.btnLevel3, 40)
+        updateBtn(binding.btnLevel4, 40)
+        updateBtn(binding.btnLevel4Promo, 25)
+        updateBtn(binding.btnLevel5, 20)
+        updateBtn(binding.btnLevel6, 0)
     }
 
     private fun loadData() {
