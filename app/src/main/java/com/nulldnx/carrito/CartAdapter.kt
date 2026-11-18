@@ -48,7 +48,7 @@ class CartAdapter(
             if (totalUsd > 0.0 || totalVes > 0.0) {
                 b.tvItemPrice.text = String.format(Locale.US, "Est. $ %s (%s Bs.)", df.format(totalUsd), df.format(totalVes))
             } else {
-                b.tvItemPrice.text = "Pendiente (Toca para agregar precio)"
+                b.tvItemPrice.text = "Pending (Tap to set price)"
             }
         }
 

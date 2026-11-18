@@ -20,7 +20,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="18dp"
-        android:text="Nombre del producto:"
+        android:text="Product name:"
         android:textColor="?attr/appTextSecondaryColor"
         android:textSize="14sp"
         android:textStyle="bold" />
@@ -137,7 +137,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Precio unitario en USD ($): (Opcional si es pendiente)"
+        android:text="Unit price in USD ($): (Optional if pending)"
         android:textColor="?attr/appTextSecondaryColor"
         android:textSize="14sp" />
 
@@ -162,7 +162,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
-        android:text="Marcar directamente en el carrito"
+        android:text="Add directly to cart"
         android:textColor="?attr/appTextPrimaryColor"
         android:textSize="15sp" />
 

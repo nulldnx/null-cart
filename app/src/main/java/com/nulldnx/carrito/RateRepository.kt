@@ -94,7 +94,7 @@ class RateRepository(context: Context) {
             }
 
             if (bcv <= 0.0) {
-                return@withContext Result.failure(Exception("Tasa BCV no encontrada"))
+                return@withContext Result.failure(Exception("BCV rate not found"))
             }
 
             val now = SimpleDateFormat("dd/MM/yyyy hh:mm a", Locale.getDefault()).format(Date())

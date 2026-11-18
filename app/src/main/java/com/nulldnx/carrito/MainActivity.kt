@@ -263,27 +263,27 @@ class MainActivity : AppCompatActivity() {
         // Clear actions
         binding.btnClearCart.setOnClickListener {
             AlertDialog.Builder(this)
-                .setTitle("Vaciar Carrito")
-                .setMessage("¿Deseas devolver todos los productos al estado de pendientes?")
-                .setPositiveButton("Sí, vaciar") { _, _ ->
+                .setTitle("Empty Cart")
+                .setMessage("Do you want to return all items to pending status?")
+                .setPositiveButton("Yes, empty") { _, _ ->
                     dbHelper.clearCartOnly()
                     loadData()
-                    Toast.makeText(this, "Carrito vaciado", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Cart emptied", Toast.LENGTH_SHORT).show()
                 }
-                .setNegativeButton("Cancelar", null)
+                .setNegativeButton("Cancel", null)
                 .show()
         }
 
         binding.btnClearAll.setOnClickListener {
             AlertDialog.Builder(this)
-                .setTitle("Borrar Todo")
-                .setMessage("¿Deseas eliminar definitivamente todos los productos de la lista?")
-                .setPositiveButton("Eliminar Todo") { _, _ ->
+                .setTitle("Clear All")
+                .setMessage("Do you want to permanently delete all items from the list?")
+                .setPositiveButton("Delete All") { _, _ ->
                     dbHelper.clearAll()
                     loadData()
-                    Toast.makeText(this, "Lista eliminada", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "List cleared", Toast.LENGTH_SHORT).show()
                 }
-                .setNegativeButton("Cancelar", null)
+                .setNegativeButton("Cancel", null)
                 .show()
         }
     }
@@ -338,17 +338,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun fetchRateFromNetwork() {
-        binding.btnRatePill.text = "Cargando..."
+        binding.btnRatePill.text = "Loading..."
         lifecycleScope.launch {
             val result = rateRepository.fetchBcvRate()
             result.onSuccess { info ->
                 currentRateInfo = info
                 updateRateDisplay()
                 loadData()
-                Toast.makeText(this@MainActivity, "Tasa BCV actualizada", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, "BCV rate updated", Toast.LENGTH_SHORT).show()
             }.onFailure { err ->
                 updateRateDisplay()
-                Toast.makeText(this@MainActivity, "No se pudo actualizar: ${err.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, "Could not update: ${err.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -368,8 +368,8 @@ class MainActivity : AppCompatActivity() {
         val pendingCount = allItems.count { !it.isInCart }
         val inCartCount = allItems.count { it.isInCart }
 
-        binding.tabPending.text = "Pendientes ($pendingCount)"
-        binding.tabInCart.text = "En Carrito ($inCartCount)"
+        binding.tabPending.text = "Pending ($pendingCount)"
+        binding.tabInCart.text = "In Cart ($inCartCount)"
 
         val selectedBg = ContextCompat.getDrawable(this, R.drawable.bg_chip_selected)
         val unselectedBg = ContextCompat.getDrawable(this, R.drawable.bg_chip)
@@ -404,11 +404,11 @@ class MainActivity : AppCompatActivity() {
         if (filtered.isEmpty()) {
             binding.tvEmptyState.visibility = View.VISIBLE
             binding.tvEmptyState.text = if (currentSearchQuery.isNotEmpty()) {
-                "No se encontraron productos que coincidan con \"$currentSearchQuery\"."
+                "No products found matching \"$currentSearchQuery\"."
             } else if (isPendingTabSelected) {
-                "No hay productos pendientes.\nToca '+ Agregar Producto'."
+                "No pending items.\nTap '+ Add Item'."
             } else {
-                "El carrito está vacío.\nVe a 'Pendientes' y marca lo que vayas agarrando."
+                "Cart is empty.\nGo to 'Pending' and check items as you pick them."
             }
         } else {
             binding.tvEmptyState.visibility = View.GONE
@@ -438,7 +438,7 @@ class MainActivity : AppCompatActivity() {
             if (availableUsd >= 0.0) {
                 binding.tvBalance.text = String.format(
                     Locale.US,
-                    "Disponible: $ %s (%s Bs.)",
+                    "Available: $ %s (%s Bs.)",
                     df.format(availableUsd),
                     df.format(availableVes)
                 )
@@ -449,7 +449,7 @@ class MainActivity : AppCompatActivity() {
                 val exceededVes = abs(availableVes)
                 binding.tvBalance.text = String.format(
                     Locale.US,
-                    "⚠️ Excedido por: $ %s (%s Bs.)",
+                    "⚠️ Over by: $ %s (%s Bs.)",
                     df.format(exceededUsd),
                     df.format(exceededVes)
                 )
@@ -457,7 +457,7 @@ class MainActivity : AppCompatActivity() {
                 binding.cardSummary.background = ContextCompat.getDrawable(this, R.drawable.bg_danger_card)
             }
         } else {
-            binding.tvBalance.text = "Sin límite de presupuesto fijado"
+            binding.tvBalance.text = "No budget limit set"
             binding.tvBalance.setTextColor(getColorFromAttr(R.attr.appTextSecondaryColor))
             binding.cardSummary.background = ContextCompat.getDrawable(this, R.drawable.bg_card)
         }
@@ -473,20 +473,20 @@ class MainActivity : AppCompatActivity() {
 
             binding.tvCasheaInitial.text = String.format(
                 Locale.US,
-                "Inicial hoy (%d%%): $ %s (%s Bs.)",
+                "Down payment today (%d%%): $ %s (%s Bs.)",
                 casheaPercent,
                 df.format(initialUsd),
                 df.format(initialVes)
             )
             binding.tvCasheaInstallments.text = String.format(
                 Locale.US,
-                "3 cuotas c/14d de: $ %s (%s Bs.)",
+                "3 installments every 14d: $ %s (%s Bs.)",
                 df.format(quotaUsd),
                 df.format(quotaVes)
             )
         } else {
-            binding.tvCasheaInitial.text = "Inicial hoy ($casheaPercent%): $ 0.00 (0.00 Bs.)"
-            binding.tvCasheaInstallments.text = "3 cuotas c/14d de: $ 0.00 (0.00 Bs.)"
+            binding.tvCasheaInitial.text = "Down payment today ($casheaPercent%): $ 0.00 (0.00 Bs.)"
+            binding.tvCasheaInstallments.text = "3 installments every 14d: $ 0.00 (0.00 Bs.)"
         }
     }
 
@@ -552,13 +552,13 @@ class MainActivity : AppCompatActivity() {
                 dialogBinding.btnCurrencyUsd.setTextColor(selectedText)
                 dialogBinding.btnCurrencyVes.background = unselectedBg
                 dialogBinding.btnCurrencyVes.setTextColor(unselectedText)
-                dialogBinding.tvPriceLabel.text = "Precio unitario en USD ($):"
+                dialogBinding.tvPriceLabel.text = "Unit price in USD ($):"
             } else {
                 dialogBinding.btnCurrencyUsd.background = unselectedBg
                 dialogBinding.btnCurrencyUsd.setTextColor(unselectedText)
                 dialogBinding.btnCurrencyVes.background = selectedBg
                 dialogBinding.btnCurrencyVes.setTextColor(selectedText)
-                dialogBinding.tvPriceLabel.text = "Precio unitario en VES (Bs.):"
+                dialogBinding.tvPriceLabel.text = "Unit price in VES (Bs.):"
             }
         }
 
@@ -591,7 +591,7 @@ class MainActivity : AppCompatActivity() {
         dialogBinding.btnDialogSave.setOnClickListener {
             val name = dialogBinding.etName.text.toString().trim()
             if (name.isEmpty()) {
-                Toast.makeText(this, "Escribe el nombre del producto", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Enter product name", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -647,7 +647,7 @@ class MainActivity : AppCompatActivity() {
 
         dialogBinding.tvCurrentBcv.text = String.format(
             Locale.US,
-            "Tasa oficial BCV: %.2f Bs. (%s)",
+            "Official BCV rate: %.2f Bs. (%s)",
             currentRateInfo.bcvRate,
             currentRateInfo.lastUpdated
         )
@@ -660,7 +660,7 @@ class MainActivity : AppCompatActivity() {
             rateRepository.setCustomRate(null)
             dialog.dismiss()
             loadData()
-            Toast.makeText(this, "Restablecido a Tasa BCV", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Reset to BCV rate", Toast.LENGTH_SHORT).show()
         }
 
         dialogBinding.btnApplyRate.setOnClickListener {
@@ -669,9 +669,9 @@ class MainActivity : AppCompatActivity() {
                 rateRepository.setCustomRate(custom)
                 dialog.dismiss()
                 loadData()
-                Toast.makeText(this, "Tasa manual aplicada", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Manual rate applied", Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(this, "Ingresa una tasa válida", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Enter a valid rate", Toast.LENGTH_SHORT).show()
             }
         }
 

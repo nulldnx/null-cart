@@ -41,7 +41,7 @@
             android:id="@+id/tvItemName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Nombre Producto"
+            android:text="Item Name"
             android:textColor="?attr/appTextPrimaryColor"
             android:textSize="17sp"
             android:textStyle="bold" />
