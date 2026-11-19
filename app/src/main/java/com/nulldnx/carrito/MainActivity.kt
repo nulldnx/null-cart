@@ -191,14 +191,14 @@ class MainActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {
                 if (isUpdatingBudget) return
                 val input = s?.toString()?.trim() ?: ""
-                val usdVal = input.toDoubleOrNull() ?: 0.0
+                val usdVal = input.replace(",", "").toDoubleOrNull() ?: 0.0
                 budgetUsd = usdVal
                 prefs.edit().putFloat(KEY_BUDGET_USD, budgetUsd.toFloat()).apply()
 
                 isUpdatingBudget = true
                 if (budgetUsd > 0.0 && currentRateInfo.activeRate > 0.0) {
                     val vesVal = budgetUsd * currentRateInfo.activeRate
-                    binding.etBudgetVes.setText(dfInput.format(vesVal))
+                    binding.etBudgetVes.setText(df.format(vesVal))
                 } else {
                     binding.etBudgetVes.setText("")
                 }
@@ -214,12 +214,12 @@ class MainActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {
                 if (isUpdatingBudget) return
                 val input = s?.toString()?.trim() ?: ""
-                val vesVal = input.toDoubleOrNull() ?: 0.0
+                val vesVal = input.replace(",", "").toDoubleOrNull() ?: 0.0
 
                 isUpdatingBudget = true
                 if (vesVal > 0.0 && currentRateInfo.activeRate > 0.0) {
                     budgetUsd = vesVal / currentRateInfo.activeRate
-                    binding.etBudgetUsd.setText(dfInput.format(budgetUsd))
+                    binding.etBudgetUsd.setText(df.format(budgetUsd))
                 } else {
                     budgetUsd = 0.0
                     binding.etBudgetUsd.setText("")
@@ -327,8 +327,8 @@ class MainActivity : AppCompatActivity() {
 
         if (budgetUsd > 0.0 && binding.etBudgetUsd.text.isNullOrEmpty()) {
             isUpdatingBudget = true
-            binding.etBudgetUsd.setText(dfInput.format(budgetUsd))
-            binding.etBudgetVes.setText(dfInput.format(budgetUsd * currentRateInfo.activeRate))
+            binding.etBudgetUsd.setText(df.format(budgetUsd))
+            binding.etBudgetVes.setText(df.format(budgetUsd * currentRateInfo.activeRate))
             isUpdatingBudget = false
         }
 
@@ -356,10 +356,10 @@ class MainActivity : AppCompatActivity() {
     private fun updateRateDisplay() {
         val rate = currentRateInfo.activeRate
         if (currentRateInfo.isCustom) {
-            binding.btnRatePill.text = String.format(Locale.US, "Manual: %.2f Bs.", rate)
+            binding.btnRatePill.text = String.format(Locale.US, "Manual: %,.2f Bs.", rate)
             binding.btnRatePill.setTextColor(getColorFromAttr(R.attr.appDangerColor))
         } else {
-            binding.btnRatePill.text = String.format(Locale.US, "BCV: %.2f Bs.", rate)
+            binding.btnRatePill.text = String.format(Locale.US, "BCV: %,.2f Bs.", rate)
             binding.btnRatePill.setTextColor(getColorFromAttr(R.attr.appTextPrimaryColor))
         }
     }
@@ -595,7 +595,7 @@ class MainActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val priceInput = dialogBinding.etPrice.text.toString().toDoubleOrNull() ?: 0.0
+            val priceInput = dialogBinding.etPrice.text.toString().replace(",", "").toDoubleOrNull() ?: 0.0
             val inCart = dialogBinding.cbInCart.isChecked
 
             var priceUsd = 0.0
@@ -647,7 +647,7 @@ class MainActivity : AppCompatActivity() {
 
         dialogBinding.tvCurrentBcv.text = String.format(
             Locale.US,
-            "Official BCV rate: %.2f Bs. (%s)",
+            "Official BCV rate: %,.2f Bs. (%s)",
             currentRateInfo.bcvRate,
             currentRateInfo.lastUpdated
         )
@@ -664,7 +664,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         dialogBinding.btnApplyRate.setOnClickListener {
-            val custom = dialogBinding.etCustomRate.text.toString().toDoubleOrNull()
+            val custom = dialogBinding.etCustomRate.text.toString().replace(",", "").toDoubleOrNull()
             if (custom != null && custom > 0.0) {
                 rateRepository.setCustomRate(custom)
                 dialog.dismiss()
