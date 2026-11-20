@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Carrito"
+rootProject.name = "Cart"
 include(":app")
